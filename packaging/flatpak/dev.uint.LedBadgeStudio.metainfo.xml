@@ -36,6 +36,11 @@
     <control>keyboard</control>
   </supports>
   <releases>
+    <release version="0.2.7" date="2026-12-10">
+      <description>
+        <p>The app now runs on the official release of GPUI, the toolkit it's drawn with, and on updated libraries.</p>
+      </description>
+    </release>
     <release version="0.2.6" date="2026-11-25">
       <description>
         <p>A question still open no longer acts on a newly opened project; messages stay within the widest a badge allows; tabs, spaces and characters no font can draw are handled clearly; and in the Flatpak, Ctrl+C waits for badgectl's upload.</p>

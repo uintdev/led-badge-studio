@@ -589,7 +589,7 @@ dependencies = [
 
 [[package]]
 name = "badge-app"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "ashpd 0.14.3",
@@ -617,7 +617,7 @@ dependencies = [
 
 [[package]]
 name = "badge-core"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "libc",
  "serde",
@@ -626,7 +626,7 @@ dependencies = [
 
 [[package]]
 name = "badge-formats"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "badge-core",
@@ -638,7 +638,7 @@ dependencies = [
 
 [[package]]
 name = "badge-io"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "badge-core",
  "chrono",
@@ -654,7 +654,7 @@ dependencies = [
 
 [[package]]
 name = "badge-render"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "badge-core",
@@ -670,7 +670,7 @@ dependencies = [
 
 [[package]]
 name = "badgectl"
-version = "0.2.6"
+version = "0.2.7"
 dependencies = [
  "anyhow",
  "badge-core",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.7 (2026-12-10)
+
+### All platforms
+
+- Built on the official GPUI 0.3.0 and updated libraries.
+
 ## 0.2.6 (2026-11-25)
 
 ### All platforms

@@ -4,7 +4,7 @@ members = ["crates/*"]
 default-members = ["crates/badge-app", "crates/badgectl"]
 
 [workspace.package]
-version = "0.2.6"
+version = "0.2.7"
 edition = "2024"
 # The oldest Rust that builds it (`str::trim_prefix` and `bool::toggle` need
 # 1.100); cargo says so clearly on an older one.
