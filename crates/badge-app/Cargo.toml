@@ -47,14 +47,14 @@ objc = "0.2"
 # The window's NSWindow, for the document title (native_document.rs).
 raw-window-handle = "0.6"
 
-# The desktop's light or dark setting (the version GPUI uses).
+# The desktop's light or dark setting (a version GPUI uses).
 [target.'cfg(target_os = "linux")'.dependencies]
-ashpd = { version = "0.13", default-features = false, features = ["async-io", "settings"] }
+ashpd = { version = "0.14", default-features = false, features = ["async-io", "settings"] }
 # Asking a virtual GPU what it supports (gpu.rs). Already used by badge-io.
 libc = "0.2"
 # The send's progress on the taskbar button (app/launcher_entry.rs). Already
 # used by ashpd.
-zbus = { version = "5", default-features = false, features = ["async-io"] }
+zbus = { version = "6", default-features = false, features = ["default-rt"] }
 
 # The native title bar's light or dark colors, and the taskbar button's
 # progress and Jump List (app/taskbar.rs).

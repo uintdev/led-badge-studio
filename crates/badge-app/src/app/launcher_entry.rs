@@ -10,7 +10,7 @@
 
 use std::collections::HashMap;
 
-use zbus::zvariant::Value;
+use zbus::Variant;
 
 /// The app's desktop file, which the taskbar matches to the window.
 fn app_uri() -> String {
@@ -18,10 +18,10 @@ fn app_uri() -> String {
 }
 
 /// The signal's properties: the bar at `fraction` (0 to 1), or none.
-fn properties(fraction: Option<f64>) -> HashMap<&'static str, Value<'static>> {
-    let mut props = HashMap::from([("progress-visible", Value::from(fraction.is_some()))]);
+fn properties(fraction: Option<f64>) -> HashMap<&'static str, Variant<'static>> {
+    let mut props = HashMap::from([("progress-visible", Variant::from(fraction.is_some()))]);
     if let Some(f) = fraction {
-        props.insert("progress", Value::from(f.clamp(0.0, 1.0)));
+        props.insert("progress", Variant::from(f.clamp(0.0, 1.0)));
     }
     props
 }
@@ -109,11 +109,11 @@ mod tests {
     #[test]
     fn progress_is_shown_clamped_or_taken_away() {
         let shown = properties(Some(0.25));
-        assert_eq!(shown["progress-visible"], Value::from(true));
-        assert_eq!(shown["progress"], Value::from(0.25));
-        assert_eq!(properties(Some(1.5))["progress"], Value::from(1.0));
+        assert_eq!(shown["progress-visible"], Variant::from(true));
+        assert_eq!(shown["progress"], Variant::from(0.25));
+        assert_eq!(properties(Some(1.5))["progress"], Variant::from(1.0));
         let gone = properties(None);
-        assert_eq!(gone["progress-visible"], Value::from(false));
+        assert_eq!(gone["progress-visible"], Variant::from(false));
         assert!(!gone.contains_key("progress"));
     }
 }

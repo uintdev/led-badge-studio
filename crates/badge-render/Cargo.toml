@@ -15,12 +15,12 @@ image.workspace = true
 png = "0.18"
 encoding_rs = "0.8"
 # 0.8, the version png uses too. Cargo.lock keeps flate2 (png's compressor)
-# at 1.1.9, the last release on miniz_oxide 0.8, so only one copy is built
-# in; `cargo update` would bring in a second (0.9) with flate2 1.1.10.
+# at 1.1.9 and backtrace at 0.3.76, the last releases on miniz_oxide 0.8, so
+# only one copy is built in; `cargo update` would bring in a second (0.9).
 miniz_oxide = "0.8"
-# 0.23, the version GPUI uses (through usvg), so the app has one copy; 0.24
-# would add a second.
-fontdb = "0.23"
+# 0.24, the version GPUI's SVG renderer (usvg) uses, so macOS and Windows
+# builds have one copy (Linux has 0.23 too, for GPUI's text).
+fontdb = "0.24"
 swash = "0.2"
 unicode-segmentation = "1"
 

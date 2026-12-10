@@ -12,10 +12,15 @@ rust-version = "1.100"
 license = "MIT"
 repository = "https://github.com/uintdev/led-badge-studio"
 
-# Cargo.lock holds one crate below its latest version on purpose, so
-# `cargo update` needs this line after it:
-#   cargo update -p flate2 --precise 1.1.9    (1.1.10 brings a second copy
-#                                              of miniz_oxide; see badge-render)
+# Cargo.lock holds a few crates below their latest versions on purpose, so
+# `cargo update` needs these lines after it:
+#   cargo update -p flate2 --precise 1.1.9           (1.1.10 and backtrace
+#   cargo update -p backtrace --precise 0.3.76        0.3.77 bring a second
+#                                                     copy of miniz_oxide;
+#                                                     see badge-render)
+#   cargo update -p anstyle-query --precise 1.1.5    (the next releases only
+#   cargo update -p anstyle-wincon --precise 3.0.11   add windows-sys 0.101,
+#                                                     a second copy on Windows)
 [workspace.dependencies]
 badge-core = { path = "crates/badge-core" }
 badge-io = { path = "crates/badge-io" }
