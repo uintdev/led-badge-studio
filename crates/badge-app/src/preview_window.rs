@@ -6,7 +6,7 @@
 use gpui::prelude::*;
 use gpui::{
     App, Bounds, Context, Entity, FocusHandle, Focusable, MouseButton, MouseMoveEvent, SharedString, Subscription,
-    Window, WindowBounds, WindowDecorations, WindowHandle, WindowOptions, actions, div, px,
+    Task, Window, WindowBounds, WindowDecorations, WindowHandle, WindowOptions, actions, div, px,
 };
 
 use crate::app::BadgeApp;
@@ -66,9 +66,12 @@ impl Focusable for PreviewWindow {
 }
 
 impl PreviewWindow {
-    /// Opens the window, at `bounds` if given (to reopen it as it was);
-    /// `None` if the system refused.
-    pub fn open(app: Entity<BadgeApp>, bounds: Option<WindowBounds>, cx: &mut App) -> Option<WindowHandle<Self>> {
+    /// Opens the window, at `bounds` if given (to reopen it as it was).
+    pub fn open(
+        app: Entity<BadgeApp>,
+        bounds: Option<WindowBounds>,
+        cx: &mut App,
+    ) -> Task<anyhow::Result<WindowHandle<Self>>> {
         let bounds = bounds
             .unwrap_or_else(|| WindowBounds::Windowed(Bounds::centered(None, gpui::size(px(900.), px(330.)), cx)));
         cx.open_window(
@@ -126,7 +129,6 @@ impl PreviewWindow {
                 })
             },
         )
-        .ok()
     }
 
     /// Esc: leaves full screen first; otherwise closes the window.

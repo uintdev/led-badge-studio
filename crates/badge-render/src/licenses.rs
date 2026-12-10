@@ -409,7 +409,7 @@ mod tests {
         let sections = third_party_sections();
         assert!(sections.len() > 20);
         let all: Vec<&CrateRef> = sections.iter().flat_map(|s| &s.used_by).collect();
-        for krate in ["gpui-pre", "hidapi", "serialport", "image"] {
+        for krate in ["gpui", "hidapi", "serialport", "image"] {
             assert!(all.iter().any(|c| c.name == krate), "{krate} missing from notices");
         }
         assert!(all.iter().all(|c| !c.version.is_empty()));

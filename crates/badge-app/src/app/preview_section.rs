@@ -185,11 +185,15 @@ impl BadgeApp {
                     return;
                 }
             }
-            let handle = crate::preview_window::PreviewWindow::open(app.clone(), bounds, cx);
-            app.update(cx, |t, cx| {
-                t.preview_window = handle;
-                cx.notify();
-            });
+            let opening = crate::preview_window::PreviewWindow::open(app.clone(), bounds, cx);
+            cx.spawn(async move |cx| {
+                let handle = opening.await.ok();
+                app.update(cx, |t, cx| {
+                    t.preview_window = handle;
+                    cx.notify();
+                });
+            })
+            .detach();
         });
     }
 

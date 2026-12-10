@@ -131,54 +131,55 @@ fn main() {
             ),
             cx,
         );
-        let window = cx
-            .open_window(
-                WindowOptions {
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    titlebar: Some(TitlebarOptions {
-                        title: Some(env!("BRAND_NAME").into()),
-                        ..Default::default()
-                    }),
-                    window_min_size: Some(size(px(900.), px(600.))),
-                    // Matches the desktop file's name, so docks show the right icon.
-                    app_id: Some(APP_ID.into()),
-                    // Linux gets our own title bar; GNOME doesn't draw one.
-                    window_decorations: cfg!(target_os = "linux").then_some(WindowDecorations::Client),
-                    window_background: if cfg!(target_os = "linux") {
-                        WindowBackgroundAppearance::Transparent
-                    } else {
-                        WindowBackgroundAppearance::Opaque
-                    },
+        let opening = cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                titlebar: Some(TitlebarOptions {
+                    title: Some(env!("BRAND_NAME").into()),
                     ..Default::default()
+                }),
+                window_min_size: Some(size(px(900.), px(600.))),
+                // Matches the desktop file's name, so docks show the right icon.
+                app_id: Some(APP_ID.into()),
+                // Linux gets our own title bar; GNOME doesn't draw one.
+                window_decorations: cfg!(target_os = "linux").then_some(WindowDecorations::Client),
+                window_background: if cfg!(target_os = "linux") {
+                    WindowBackgroundAppearance::Transparent
+                } else {
+                    WindowBackgroundAppearance::Opaque
                 },
-                move |window, cx| {
-                    cx.new(|cx| {
-                        app::BadgeApp::install_close_guard(window, cx);
-                        app::BadgeApp::new(open, window, cx)
-                    })
-                },
-            )
-            .expect("failed to open window");
-        window
-            .update(cx, |_, window, cx| {
-                window.activate_window();
-                cx.activate(true);
-            })
-            .ok();
-        app::route_quit(window, cx);
-        #[cfg(target_os = "macos")]
-        app_menu::install(window, cx);
-        let main_id = window.window_id();
-        cx.on_window_closed(move |cx, _| {
-            if !cx.windows().iter().any(|w| w.window_id() == main_id) {
-                // The window asked what it needed to before closing.
-                #[cfg(all(target_os = "macos", not(test)))]
-                app::approve_quit();
-                cx.quit();
-            }
-        })
-        .detach();
+                ..Default::default()
+            },
+            move |window, cx| {
+                cx.new(|cx| {
+                    app::BadgeApp::install_close_guard(window, cx);
+                    app::BadgeApp::new(open, window, cx)
+                })
+            },
+        );
         cx.spawn(async move |cx| {
+            let window = opening.await.expect("failed to open window");
+            cx.update(|cx| {
+                window
+                    .update(cx, |_, window, cx| {
+                        window.activate_window();
+                        cx.activate(true);
+                    })
+                    .ok();
+                app::route_quit(window, cx);
+                #[cfg(target_os = "macos")]
+                app_menu::install(window, cx);
+                let main_id = window.window_id();
+                cx.on_window_closed(move |cx, _| {
+                    if !cx.windows().iter().any(|w| w.window_id() == main_id) {
+                        // The window asked what it needed to before closing.
+                        #[cfg(all(target_os = "macos", not(test)))]
+                        app::approve_quit();
+                        cx.quit();
+                    }
+                })
+                .detach();
+            });
             use futures::StreamExt;
             while let Some(path) = opened_rx.next().await {
                 let opened = window.update(cx, |app, window, cx| app.open_requested(path, window, cx));

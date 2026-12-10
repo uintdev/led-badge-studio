@@ -29,18 +29,20 @@ pub fn run_probe_if_requested() {
     }
     gpui_platform::application().run(|cx: &mut App| {
         let bounds = Bounds::centered(None, size(px(64.), px(64.)), cx);
-        let ok = cx
-            .open_window(
-                WindowOptions {
-                    window_bounds: Some(WindowBounds::Windowed(bounds)),
-                    show: false,
-                    focus: false,
-                    ..Default::default()
-                },
-                |_, cx| cx.new(|_| Empty),
-            )
-            .is_ok();
-        std::process::exit(if ok { 0 } else { 3 });
+        let window = cx.open_window(
+            WindowOptions {
+                window_bounds: Some(WindowBounds::Windowed(bounds)),
+                show: false,
+                focus: false,
+                ..Default::default()
+            },
+            |_, cx| cx.new(|_| Empty),
+        );
+        cx.spawn(async move |_| {
+            let ok = window.await.is_ok();
+            std::process::exit(if ok { 0 } else { 3 });
+        })
+        .detach();
     });
     std::process::exit(4);
 }

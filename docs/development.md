@@ -11,10 +11,6 @@
 | `badgectl` | Command-line tool |
 | `badge-app` | The GPUI application |
 
-`vendor/` holds patched copies of dependencies, used in place of the
-published versions until the fix is released upstream; its README says what
-each patch fixes and how to update it.
-
 The main window is `crates/badge-app/src/app/`: `mod.rs` holds its state,
 layout and key bindings, and each part has a file of its own: `toolbar.rs`,
 `message.rs` (the message list, text, font, symbols and effect),

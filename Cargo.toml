@@ -2,9 +2,6 @@
 resolver = "2"
 members = ["crates/*"]
 default-members = ["crates/badge-app", "crates/badgectl"]
-# Patched copies of dependencies (see vendor/README.md), not ours to lint or
-# format.
-exclude = ["vendor"]
 
 [workspace.package]
 version = "0.2.6"
@@ -46,7 +43,3 @@ lto = "fat"
 codegen-units = 1
 panic = "abort"
 strip = true
-
-# A dependency with a local fix, until it's fixed upstream (vendor/README.md).
-[patch.crates-io]
-gpui-pre-wgpu = { path = "vendor/gpui-pre-wgpu" }
